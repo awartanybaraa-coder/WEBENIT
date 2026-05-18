@@ -1,0 +1,152 @@
+
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebNet Store</title>
+
+<style>
+body {
+    margin:0;
+    font-family:Tahoma;
+    background:linear-gradient(135deg,#ff00cc,#3333ff,#00ffcc);
+    color:white;
+    direction:rtl;
+}
+
+/* HEADER */
+header {display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:#000;}
+.logo {font-size:28px;color:#00ffcc;font-weight:bold;text-shadow:0 0 10px #00ffcc;}
+nav a {margin:10px;color:white;text-decoration:none;}
+nav a:hover {color:#00ffcc;}
+.cart-icon {cursor:pointer;font-size:22px;}
+
+/* HERO */
+.hero {text-align:center;padding:90px 20px;background:url('images/tv.jpg') center/cover;}
+.hero h2 {background:rgba(0,0,0,0.7);display:inline-block;padding:10px;border-radius:10px;color:#00ffcc;}
+.btn {background:#ff00cc;padding:12px 25px;border-radius:30px;color:white;text-decoration:none;box-shadow:0 0 15px #ff00cc;}
+
+/* PRODUCTS */
+.products {display:flex;flex-wrap:wrap;justify-content:center;padding:30px;gap:15px;}
+.card {width:200px;background:#111;border:2px solid #00ffcc;border-radius:10px;overflow:hidden;transition:0.3s;}
+.card:hover {transform:scale(1.05);box-shadow:0 0 20px #00ffcc;}
+.card img {width:100%;height:130px;object-fit:cover;}
+.card h3 {color:#00ffcc;font-size:13px;padding:5px;}
+.card p {margin:0;padding:0 8px;font-size:12px;}
+.card button {margin:10px;width:90%;padding:5px;background:#ff00cc;border:none;color:white;cursor:pointer;border-radius:5px;}
+
+/* CART PANEL */
+#cartPanel {position:fixed;top:70px;left:20px;background:#111;border:2px solid #00ffcc;border-radius:10px;padding:15px;width:250px;display:none;color:white;}
+#cartPanel h3 {margin-top:0;color:#00ffcc;}
+#cartPanel ul {list-style:none;padding:0;margin:0;max-height:150px;overflow-y:auto;}
+#cartPanel button {background:#ff00cc;border:none;padding:8px 15px;border-radius:5px;color:white;cursor:pointer;}
+
+/* CONTACT */
+#contact {text-align:center;padding:40px;}
+.social a {display:inline-block;margin:10px;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:bold;}
+footer {text-align:center;padding:15px;background:black;}
+</style>
+</head>
+<body>
+
+<header>
+<div class="cart-icon" onclick="toggleCart()">🛒 <span id="cartCount">0</span></div>
+<div class="logo">WebNet</div>
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#products">المنتجات</a>
+<a href="#contact">تواصل</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<h2>🔥 متجر إلكتروني احترافي 🔥</h2>
+<br><a class="btn" href="#products">تسوق الآن</a>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+<h2 style="text-align:center;">🛒 منتجات إلكترونية</h2>
+<div class="products">
+
+<!-- 20 منتج -->
+<div class="card"><img src="New folder/تلفزيون.webp"><h3>تلفزيون</h3><p>250 د.أ</p><button onclick="addToCart('تلفزيون',250)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/ثلاجه - Copy.jpeg"><h3>ثلاجة</h3><p>355 د.أ</p><button onclick="addToCart('ثلاجة',355)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/غسالة.jpg"><h3>غسالة</h3><p>300 د.أ</p><button onclick="addToCart('غسالة',300)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/هاتف.webp"><h3>هاتف</h3><p>210 د.أ</p><button onclick="addToCart('هاتف',210)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/سماعات.jpg"><h3>سماعات</h3><p>55 د.أ</p><button onclick="addToCart('سماعات',55)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/لابتوب.webp"><h3>لابتوب</h3><p>700 د.أ</p><button onclick="addToCart('لابتوب',700)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/تابلت.jpg"><h3>تابلت</h3><p>220 د.أ</p><button onclick="addToCart('تابلت',220)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/ميكرووف.webp"><h3>ميكروويف</h3><p>150 د.أ</p><button onclick="addToCart('ميكروويف',150)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/فرن كهربائي.webp"><h3>فرن كهربائي</h3><p>200 د.أ</p><button onclick="addToCart('فرن كهربائي',200)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/مكيف هواء.jpg"><h3>مكيف هواء</h3><p>600 د.أ</p><button onclick="addToCart('مكيف هواء',600)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/كاميرا رقمية.webp"><h3>كاميرا رقمية</h3><p>450 د.أ</p><button onclick="addToCart('كاميرا رقمية',450)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/ساعات ذكة.jfif"><h3>ساعة ذكية</h3><p>180 د.أ</p><button onclick="addToCart('ساعة ذكية',180)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/طابعة.webp"><h3>طابعة</h3><p>120 د.أ</p><button onclick="addToCart('طابعة',120)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/مكبر صوت.webp"><h3>مكبر صوت</h3><p>90 د.أ</p><button onclick="addToCart('مكبر صوت',90)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/خلاط.webp"><h3>خلاط كهربائي</h3><p>70 د.أ</p><button onclick="addToCart('خلاط كهربائي',70)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/مكنسة كهربائية.webp"><h3>مكنسة كهربائية</h3><p>160 د.أ</p><button onclick="addToCart('مكنسة كهربائية',160)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/جهاز العاب.webp"><h3>جهاز ألعاب</h3><p>300 د.أ</p><button onclick="addToCart('جهاز ألعاب',300)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/لوحة المفاتيح.webp"><h3>لوحة مفاتيح</h3><p>40 د.أ</p><button onclick="addToCart('لوحة مفاتيح',40)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/فارة لاسلكية.webp"><h3>فأرة لاسلكية</h3><p>25 د.أ</p><button onclick="addToCart('فأرة لاسلكية',25)">أضف للسلة</button></div>
+<div class="card"><img src="New folder/راوتر انترنت.webp"><h3>راوتر إنترنت</h3><p>65 د.أ</p><button onclick="addToCart('راوتر إنترنت',65)">أضف للسلة</button></div>
+
+</div>
+</section>
+
+<!-- CART PANEL -->
+<div id="cartPanel">
+  <h3>سلة التسوق</h3>
+  <ul id="cartItems"></ul>
+  <p id="cartTotal">المجموع: 0 د.أ</p>
+  <button onclick="checkout()">إتمام الشراء</button>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>📞 تواصل معنا</h2>
+  <p>📱 0790000000</p>
+  <p>📧 webnet@email.com</p>
+  <div class="social">
+    <a href="https://www.instagram.com/" target="_blank" style="color:#ff3ea5;">📸 Instagram</a>
+    <a href="https://www.facebook.com/" target="_blank" style="color:#1877f2;">📘 Facebook</a>
+    <a href="https://wa.me/962790000000" target="_blank" style="color:#25d366;">💬 WhatsApp</a>
+  </div>
+</section>
+
+<footer>© 2026 WebNet Store</footer>
+
+<script>
+let cart = [];
+function addToCart(name, price) {
+  cart.push({name, price});
+  updateCart();
+}
+function updateCart() {
+  const itemsList = document.getElementById("cartItems");
+  itemsList.innerHTML = "";
+  let total = 0;
+  cart.forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = `${item.name} - ${item.price} د.أ`;
+    itemsList.appendChild(li);
+    total += item.price;
+  });
+  document.getElementById("cartTotal").textContent = "المجموع: " + total + " د.أ";
+  document.getElementById("cartCount").textContent = cart.length;
+}
+function toggleCart() {
+  const panel = document.getElementById("cartPanel");
+  panel.style.display = panel.style.display === "none" ? "block" : "none";
+}
+function checkout() {
+  alert("تم إتمام الشراء بنجاح ✅");
+  cart = [];
+  updateCart();
+}
+</script>
+</body>
+</html>
